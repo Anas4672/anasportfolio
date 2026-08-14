@@ -5,6 +5,8 @@ import { useEffect, useState, useCallback } from "react";
 import { portfolioConfig } from "@/config/portfolio.config";
 import { ArrowUpRight, Github, Linkedin, MessageSquare, Download, Mail } from "lucide-react";
 
+import MaskedHeading from "@/components/masked-heading";
+
 const titles = [
   "Generative AI Engineer",
   "Machine Learning Specialist",
@@ -74,17 +76,26 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Hero Front Page Typographic Title Layout (Inspired by Screenshot 2) */}
+        {/* Hero Front Page Typographic Title Layout with MaskedHeading */}
         <div className="relative flex flex-col items-center justify-center text-center py-4">
           
-          {/* Big Bold Stroke & Solid Typographic Heading */}
-          <div className="w-full text-5xl sm:text-7xl md:text-8xl lg:text-[110px] xl:text-[130px] font-black tracking-tight uppercase leading-none select-none flex justify-center items-center gap-2 sm:gap-4 flex-wrap">
-            <span className="text-transparent [-webkit-text-stroke:2px_#0f172a] sm:[-webkit-text-stroke:3px_#0f172a]">
-              ANAS
-            </span>
-            <span className="text-slate-900">
-              A
-            </span>
+          {/* Animated Masked Heading from React Bits */}
+          <div className="w-full flex justify-center items-center select-none py-2">
+            <MaskedHeading
+              text="ANAS A"
+              tag="h1"
+              src="/hero_masked_bg.jpg"
+              fillScale={1.35}
+              parallax={32}
+              drift={16}
+              reveal="rise"
+              trigger="view"
+              weight={900}
+              textScale={0.13}
+              tracking={-0.03}
+              align="center"
+              className="drop-shadow-xl"
+            />
           </div>
 
           {/* Grid Layout: Left Bio + Center Cutout Photo + Right Social Pills */}
